@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --soft-pink: #ffeef2;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--soft-pink);
+            font-family: 'Segoe UI', sans-serif;
+            color: #333;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .active { display: flex; }
+
+        h1 { color: var(--pink); font-size: 2.5rem; z-index: 10; }
+        
+        .nav-btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        #timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 800px;
+        }
+.heart-photo {
+    width: 300px; /* تم تكبير العرض */
+    height: 370px; /* تم تكبير الطول */
+    object-fit: cover;
+    /* مسار قص متطور ليناسب الحجم الكبير 300x300 */
+    clip-path: path("M150 40 C 150 40, 130 0, 70 0 C 20 0, 0 50, 0 100 C 0 170, 70 230, 150 300 C 230 230, 300 170, 300 100 C 300 50, 280 0, 230 0 C 170 0, 150 40, 150 40");
+    transition: 0.3s;
+    background: var(--pink);
+    display: block;
+    margin: 10px auto;
+}
+
+.heart-photo:hover {
+    transform: scale(1.1); /* تأثير بسيط عند تمرير الماوس */
+}
+
+        #noBtn { position: absolute; z-index: 10; }
+
+        /* ستايل القلوب المتساقطة */
+        .heart-fall {
+            position: fixed;
+            top: -10%;
+            color: var(--pink);
+            font-size: 20px;
+            user-select: none;
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="page1" class="page active">
+        <h1>Counting down to the 14th...</h1>
+        <div id="timer">Loading timer...</div>
+        <button class="nav-btn" onclick="nextPage(2)">Click for a surprise ✨</button>
+    </section>
+
+    <section id="page2" class="page">
+        <h1>Our Memories</h1>
+        <div class="gallery">
+        <img src="C:\Users\dell\Favorites\bob\Screenshot 2026-02-03 001918.png" class="heart-photo" alt="Photo 1">
+        <img src="C:\Users\dell\Favorites\bob\Screenshot 2026-02-03 002054.png" class="heart-photo" alt="Photo 2">
+        <img src="C:\Users\dell\Favorites\bob\PRDI3573.JPG" class="heart-photo" alt="Photo 3">
+    </div>
+
+        <button class="nav-btn" onclick="nextPage(3)">One more thing...</button>
+    </section>
+
+    <section id="page3" class="page">
+        <h1>Will you be my 3bata please? 💖</h1>
+        <div style="margin-top: 50px;">
+            <button class="nav-btn" id="yesBtn" onclick="celebrate()">YES!</button>
+            <button class="nav-btn" id="noBtn" style="background: #666;">No</button>
+        </div>
+    </section>
+
+    <section id="page4" class="page">
+        <h1>habibiiiiiiiiiiii ❤️</h1>
+        <p>I knew you'd say yes!</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZ6eXF6eXF6eXF6eXF6eXF6eXF6eXF6eXF6eXF6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9iZCZjdD1z/MDJ9IbxxvDUQM/giphy.gif" width="200">
+    </section>
+
+    <script>
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        function updateTimer() {
+            const target = new Date("February 14, 2026 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+            if (diff < 0) {
+                document.getElementById("timer").innerHTML = "Happy Valentine's Day! ❤️";
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = `${days}d ${hours}h ${mins}m ${secs}s`;
+        }
+        setInterval(updateTimer, 1000);
+
+        const noBtn = document.getElementById('noBtn');
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // وظيفة القلوب المتساقطة
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            const animation = heart.animate([
+                { top: '-10%' },
+                { top: '110%' }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'linear'
+            });
+
+            animation.onfinish = () => heart.remove();
+        }
+        setInterval(createFallingHeart, 400);
+
+        function celebrate() {
+            nextPage(4);
+        }
+    </script>
+</body>
+</html>
